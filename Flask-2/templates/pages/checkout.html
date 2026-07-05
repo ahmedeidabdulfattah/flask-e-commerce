@@ -1,0 +1,20 @@
+{% extends 'layouts/base.html' %}
+{% block title %}إتمام الطلب - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-background min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-12">
+      <h1 class="font-headline-lg text-headline-lg text-primary">إتمام الطلب</h1>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-4">أدخل بياناتك لاكمال عملية الشراء بسهولة.</p>
+    </div>
+    <div class="rounded-xl border border-outline-variant/10 bg-surface-container p-8">
+      <form class="space-y-4">
+        <input class="rounded border-outline-variant/30 bg-surface-container-lowest p-4 text-on-surface" placeholder="الاسم الكامل" />
+        <input class="rounded border-outline-variant/30 bg-surface-container-lowest p-4 text-on-surface" placeholder="البريد الإلكتروني" />
+        <input class="rounded border-outline-variant/30 bg-surface-container-lowest p-4 text-on-surface" placeholder="العنوان" />
+        <button class="rounded px-6 py-3 bg-secondary text-on-secondary" type="submit">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

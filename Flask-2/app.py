@@ -7,6 +7,7 @@ import json
 
 from config import Config
 from models import db, AdminUser, Category, Product, Customer, Order, OrderItem, AppSetting
+from storefront_data import build_storefront_context
 
 def create_app():
     app = Flask(__name__)
@@ -37,15 +38,69 @@ def create_app():
     # middleware للتحقق من تسجيل الدخول
     @app.before_request
     def require_login():
-        allowed_routes = ['login', 'static']
-        if request.endpoint and 'admin' in request.endpoint and request.endpoint not in allowed_routes:
+        allowed_routes = ['admin_login', 'static']
+        if request.path.startswith('/admin') and request.endpoint not in allowed_routes:
             if 'admin_logged_in' not in session:
                 return redirect(url_for('admin_login'))
 
-    # Root route
+    # Public storefront routes
     @app.route('/')
-    def index():
+    def home_page():
+        return render_template('pages/home.html', **build_storefront_context())
+
+    @app.route('/products')
+    def products_page():
+        return render_template('pages/products.html', **build_storefront_context())
+
+    @app.route('/products/<int:product_id>')
+    def product_detail(product_id):
+        product = Product.query.get_or_404(product_id)
+        return render_template('pages/product_detail.html', product=product, **build_storefront_context())
+
+    @app.route('/cart')
+    def cart_page():
+        return render_template('pages/cart.html', **build_storefront_context())
+
+    @app.route('/checkout')
+    def checkout_page():
+        return render_template('pages/checkout.html', **build_storefront_context())
+
+    @app.route('/order-success')
+    def order_success_page():
+        return render_template('pages/order_success.html', **build_storefront_context())
+
+    @app.route('/about')
+    def about_page():
+        return render_template('pages/about.html', **build_storefront_context())
+
+    @app.route('/contact')
+    def contact_page():
+        return render_template('pages/contact.html', **build_storefront_context())
+
+    @app.route('/faq')
+    def faq_page():
+        return render_template('pages/faq.html', **build_storefront_context())
+
+    @app.route('/guide')
+    @app.route('/coffee-guide')
+    def guide_page():
+        return render_template('pages/guide.html', **build_storefront_context())
+
+    @app.route('/privacy')
+    def privacy_page():
+        return render_template('pages/privacy.html', **build_storefront_context())
+
+    @app.route('/shipping')
+    def shipping_page():
+        return render_template('pages/shipping.html', **build_storefront_context())
+
+    @app.route('/login')
+    def customer_login():
         return redirect(url_for('admin_login'))
+
+    @app.errorhandler(404)
+    def not_found(error):
+        return render_template('pages/404.html', **build_storefront_context()), 404
 
     # Routes Authentication
     @app.route('/admin/login', methods=['GET', 'POST'])
@@ -273,7 +328,7 @@ def create_app():
     # Categories Management
     @app.route('/admin/categories')
     def admin_categories():
-        categories = Category.query.all()
+        categories = Category.query.order_by(Category.name.asc()).all()
         return render_template('admin/categories.html', categories=categories)
 
     @app.route('/admin/categories/create', methods=['POST'])
@@ -281,14 +336,57 @@ def create_app():
         name = request.form.get('name')
         description = request.form.get('description')
 
-        if name:
-            category = Category(name=name, description=description)
-            db.session.add(category)
-            db.session.commit()
-            flash('تم إضافة الفئة بنجاح!', 'success')
-        else:
+        if not name:
             flash('اسم الفئة مطلوب!', 'error')
+            return redirect(url_for('admin_categories'))
 
+        existing_category = Category.query.filter_by(name=name).first()
+        if existing_category:
+            flash('اسم الفئة موجود بالفعل!', 'error')
+            return redirect(url_for('admin_categories'))
+
+        category = Category(name=name, description=description)
+        db.session.add(category)
+        db.session.commit()
+        flash('تم إضافة الفئة بنجاح!', 'success')
+
+        return redirect(url_for('admin_categories'))
+
+    @app.route('/admin/categories/<int:category_id>/edit', methods=['GET', 'POST'])
+    def admin_edit_category(category_id):
+        category = Category.query.get_or_404(category_id)
+        if request.method == 'POST':
+            name = request.form.get('name')
+            description = request.form.get('description')
+
+            if not name:
+                flash('اسم الفئة مطلوب!', 'error')
+                return redirect(url_for('admin_edit_category', category_id=category_id))
+
+            existing_category = Category.query.filter(Category.name == name, Category.id != category_id).first()
+            if existing_category:
+                flash('اسم الفئة موجود بالفعل!', 'error')
+                return redirect(url_for('admin_edit_category', category_id=category_id))
+
+            category.name = name
+            category.description = description
+            db.session.commit()
+            flash('تم تحديث الفئة بنجاح!', 'success')
+            return redirect(url_for('admin_categories'))
+
+        categories = Category.query.order_by(Category.name.asc()).all()
+        return render_template('admin/categories.html', categories=categories, edit_category=category)
+
+    @app.route('/admin/categories/<int:category_id>/delete', methods=['POST'])
+    def admin_delete_category(category_id):
+        category = Category.query.get_or_404(category_id)
+        if category.products:
+            flash('لا يمكن حذف الفئة لأنها مرتبطة بمنتجات موجودة.', 'error')
+            return redirect(url_for('admin_categories'))
+
+        db.session.delete(category)
+        db.session.commit()
+        flash('تم حذف الفئة بنجاح!', 'success')
         return redirect(url_for('admin_categories'))
 
     # API Routes للطلبات السريعة

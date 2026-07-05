@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة العملاء</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+    <main>
+        {% include 'admin/partials/nav.html' %}
+        <section class="hero-panel" style="padding-bottom: 2rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                <div>
+                    <span style="display:inline-block;padding:0.45rem 0.95rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-size:0.92rem;">إدارة العملاء</span>
+                    <h1 style="margin:1rem 0 0;">قائمة العملاء</h1>
+                    <p style="max-width:720px;margin-top:1rem;color:var(--muted);line-height:1.8;">يمكنك البحث عن العملاء، عرض تفاصيلهم، والاطلاع على آخر نشاطاتهم داخل المتجر من خلال هذه الصفحة.</p>
+                </div>
+                <div style="min-width:240px;display:flex;gap:0.75rem;align-items:center;justify-content:flex-end;">
+                    <a href="{{ url_for('admin_dashboard') }}" style="padding:0.95rem 1.4rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-weight:700;">العودة للوحة</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-shell" style="grid-template-columns:1fr;gap:1.25rem;">
+            <article class="login-panel" style="padding:1.75rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <h2 style="font-size:1.45rem;margin-bottom:0.6rem;">عملاؤك</h2>
+                        <p style="margin:0;color:var(--muted);">إجمالي العملاء في النظام.</p>
+                    </div>
+                    <span style="font-size:1.8rem;font-weight:800;color:var(--accent);">{{ customers|length }}</span>
+                </div>
+            </article>
+
+            <article class="login-panel" style="padding:1.75rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <h2 style="font-size:1.35rem;margin-bottom:0.6rem;">بحث سريع</h2>
+                        <p style="margin:0;color:var(--muted);">ابحث عن عميل حسب الاسم أو البريد الإلكتروني.</p>
+                    </div>
+                    <form method="get" action="{{ url_for('admin_customers') }}" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+                        <input type="text" name="search" placeholder="ابحث عن عميل" value="{{ search_query }}" style="min-width:220px;">
+                        <button type="submit" style="min-width:140px;">بحث</button>
+                    </form>
+                </div>
+            </article>
+
+            <article class="login-panel" style="padding:1.75rem;overflow-x:auto;">
+                <h2 style="font-size:1.45rem;margin-bottom:1rem;">قائمة العملاء</h2>
+                {% if customers %}
+                    <table style="width:100%;border-collapse:collapse;color:var(--text);">
+                        <thead>
+                            <tr style="text-align:right;border-bottom:1px solid rgba(148,163,184,0.16);">
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">الاسم</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">البريد الإلكتروني</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">الهاتف</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">تاريخ الانضمام</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for customer in customers %}
+                                <tr style="border-bottom:1px solid rgba(148,163,184,0.08);">
+                                    <td style="padding:0.95rem 0.75rem;">{{ customer.name }}</td>
+                                    <td style="padding:0.95rem 0.75rem;">{{ customer.email }}</td>
+                                    <td style="padding:0.95rem 0.75rem;">{{ customer.phone or '-' }}</td>
+                                    <td style="padding:0.95rem 0.75rem;color:var(--muted);">{{ customer.created_at.strftime('%Y-%m-%d') if customer.created_at else '-' }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p style="color:var(--muted);">لم يتم العثور على عملاء. جرّب تعديل بحثك أو إضافة عملاء جدد.</p>
+                {% endif %}
+            </article>
+        </div>
+    </main>
+</body>
+</html>

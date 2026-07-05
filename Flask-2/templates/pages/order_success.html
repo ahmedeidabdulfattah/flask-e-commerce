@@ -1,0 +1,11 @@
+{% extends 'layouts/base.html' %}
+{% block title %}تم الطلب بنجاح - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-background min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop text-center">
+    <h1 class="font-headline-lg text-headline-lg text-primary">تم إرسال طلبك بنجاح</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant mt-6">سيتواصل معك فريق رشفان خلال أقرب وقت لتأكيد التفاصيل.</p>
+    <a href="{{ url_for('home_page') }}" class="mt-8 inline-flex items-center justify-center rounded px-6 py-3 bg-secondary text-on-secondary">العودة إلى الصفحة الرئيسية</a>
+  </div>
+</section>
+{% endblock %}

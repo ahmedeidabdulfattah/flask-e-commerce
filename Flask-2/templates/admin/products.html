@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المنتجات</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+    <main>
+        {% include 'admin/partials/nav.html' %}
+        <section class="hero-panel" style="padding-bottom: 2rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                <div>
+                    <span style="display:inline-block;padding:0.45rem 0.95rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-size:0.92rem;">إدارة المنتجات</span>
+                    <h1 style="margin:1rem 0 0;">مخزونك في مكان واحد</h1>
+                    <p style="max-width:720px;margin-top:1rem;color:var(--muted);line-height:1.8;">يمكنك البحث عن المنتجات، تصفيتها حسب الفئة، وإدارة المخزون من خلال هذه الصفحة بشكل سريع وواضح.</p>
+                </div>
+                <div style="min-width:240px;display:flex;gap:0.75rem;align-items:center;justify-content:flex-end;">
+                    <a href="{{ url_for('admin_create_product') }}" style="padding:0.95rem 1.4rem;border-radius:999px;background:var(--accent);color:white;font-weight:700;">إضافة منتج</a>
+                    <a href="{{ url_for('admin_dashboard') }}" style="padding:0.95rem 1.4rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-weight:700;">العودة للوحة</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-shell" style="grid-template-columns:1fr;gap:1.25rem;">
+            <article class="login-panel" style="padding:1.75rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <h2 style="font-size:1.45rem;margin-bottom:0.6rem;">إجمالي المنتجات</h2>
+                        <p style="margin:0;color:var(--muted);">عدد المنتجات المسجلة داخل المتجر.</p>
+                    </div>
+                    <span style="font-size:1.8rem;font-weight:800;color:var(--accent);">{{ products|length }}</span>
+                </div>
+            </article>
+
+            <article class="login-panel" style="padding:1.75rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <h2 style="font-size:1.35rem;margin-bottom:0.6rem;">البحث والتصفية</h2>
+                        <p style="margin:0;color:var(--muted);">ابحث عن منتج أو حدّد فئة معينة لعرض النتائج بسرعة.</p>
+                    </div>
+                    <form method="get" action="{{ url_for('admin_products') }}" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+                        <input type="text" name="search" placeholder="ابحث عن منتج" value="{{ search_query }}" style="min-width:220px;">
+                        <select name="category" style="min-width:220px;padding:1rem 1.1rem;border-radius:14px;border:1px solid rgba(148,163,184,0.18);background:rgba(15,23,42,0.9);color:var(--text);">
+                            <option value="" {% if not current_category %}selected{% endif %}>كل الفئات</option>
+                            {% for category in categories %}
+                                <option value="{{ category.id }}" {% if current_category == category.id|string %}selected{% endif %}>{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" style="min-width:140px;">بحث</button>
+                    </form>
+                </div>
+            </article>
+
+            <article class="login-panel" style="padding:1.75rem;overflow-x:auto;">
+                <h2 style="font-size:1.45rem;margin-bottom:1rem;">قائمة المنتجات</h2>
+                {% if products %}
+                    <table style="width:100%;border-collapse:collapse;color:var(--text);">
+                        <thead>
+                            <tr style="text-align:right;border-bottom:1px solid rgba(148,163,184,0.16);">
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">المنتج</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">الفئة</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">السعر</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">المخزون</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">الحالة</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                                <tr style="border-bottom:1px solid rgba(148,163,184,0.08);">
+                                    <td style="padding:0.95rem 0.75rem;">
+                                        <div style="font-weight:700;">{{ product.name }}</div>
+                                        <div style="margin-top:0.3rem;color:var(--muted);font-size:0.95rem;">{{ product.description|truncate(70) if product.description else 'لا يوجد وصف' }}</div>
+                                    </td>
+                                    <td style="padding:0.95rem 0.75rem;">{{ product.category_ref.name if product.category_ref else '-' }}</td>
+                                    <td style="padding:0.95rem 0.75rem;">{{ product.price | round(2) }} ر.س</td>
+                                    <td style="padding:0.95rem 0.75rem;">{{ product.stock_quantity }}</td>
+                                    <td style="padding:0.95rem 0.75rem;">
+                                        {% if product.is_active %}
+                                            <span style="color:#86efac;">نشط</span>
+                                        {% else %}
+                                            <span style="color:#fda4af;">غير نشط</span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="padding:0.95rem 0.75rem;">
+                                        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                                            <a href="{{ url_for('admin_edit_product', product_id=product.id) }}" style="color:var(--accent);">تعديل</a>
+                                            <form method="post" action="{{ url_for('admin_delete_product', product_id=product.id) }}" style="display:inline;" onsubmit="return confirm('هل أنت متأكد من حذف هذا المنتج؟');">
+                                                <button type="submit" style="background:none;border:none;color:#fda4af;padding:0;cursor:pointer;">حذف</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p style="color:var(--muted);">لا توجد منتجات للعرض حاليًا. يمكنك إضافة منتج جديد من الزر أعلاه.</p>
+                {% endif %}
+            </article>
+        </div>
+    </main>
+</body>
+</html>

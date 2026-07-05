@@ -1,0 +1,4 @@
+.hero-overlay { background: linear-gradient(180deg, rgba(26,17,14,0.3), rgba(26,17,14,0.9)); }
+.card-surface { background-color: var(--surface-container); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1rem; }
+.link-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: 0.8rem 1.2rem; transition: all 0.2s ease; }
+.link-pill:hover { transform: translateY(-1px); }

@@ -1,0 +1,45 @@
+{% extends 'layouts/base.html' %}
+{% block title %}رشفان - قهوة مختصة{% endblock %}
+{% block content %}
+<header class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLu6vWdZFTPrYM_smUXA0dwbcCwm_j_G-rxNui8m3Hgz_hiF9nZzQiPzCt1j7-anVcT3j9mkv5XbOwKkN2SvJH_go_05ewBAEtxrXMcdigOlKS-UMOF3EDA3RxzQWnx96kKPdIf85r_DevR6vIjSG9iViks7U0oyn0wVn6r8K4wthpaGE54L9a9I6hn8-duIQSWr2ua-fDQKVKumDooB6rK0UDN3JCm-41_dRUXHnHvticdsPHggmohgvK8');"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#090706] via-[#1a120c]/85 to-[#1a120c]/30"></div>
+  <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#120d09] to-transparent"></div>
+  <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto flex flex-col items-center mt-20">
+    <div class="mb-6 inline-flex items-center rounded-full border border-[#4f3b2c] bg-[#1f1712]/80 px-4 py-2 text-[#f2d9b2] shadow-[0_0_20px_rgba(0,0,0,0.25)]">قهوة مختصة • محمصة بعناية</div>
+    <h1 class="font-headline-xl text-headline-xl text-[#f3dfc7] mb-6 drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)]">ليست كل قهوة تستحق أن تبدأ بها يومك.</h1>
+    <p class="font-body-lg text-body-lg text-[#d9c2a5] mb-12 max-w-2xl opacity-95 leading-relaxed">قهوة مختصة محمصة طازجة، صُنعت للحظات استثنائية. نعتني بكل حبة لتقديم تجربة تليق بذائقتك الرفيعة.</p>
+    <div class="flex flex-col sm:flex-row items-center gap-6">
+      <a href="{{ url_for('products_page') }}" class="w-full sm:w-auto text-[#1a120c] px-10 py-4 rounded font-label-md text-label-md hover:bg-[#d8b283] transition-colors duration-300 shadow-[0_12px_30px_rgba(0,0,0,0.35)]" style="background-color: #c89b5d;">استكشف المجموعة</a>
+      <a href="{{ url_for('about_page') }}" class="w-full sm:w-auto border border-[#5b473b] bg-[#1f1712]/80 text-[#f2d9b2] px-10 py-4 rounded font-label-md text-label-md hover:bg-[#2b211d] transition-colors duration-300 backdrop-blur-sm">قصتنا</a>
+    </div>
+  </div>
+</header>
+<section class="py-32 bg-background relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+    <div class="text-center mb-20 flex flex-col items-center">
+      <span class="text-secondary tracking-widest uppercase font-label-md text-label-md mb-4 block opacity-80">التميز في كل قطرة</span>
+      <h2 class="font-headline-lg text-headline-lg text-primary">لماذا رشفان</h2>
+      <div class="w-12 h-[1px] bg-secondary mt-8 opacity-50"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      {% for feature in features %}
+        {% include 'components/feature_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="py-24 bg-surface-container-lowest">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-12">
+      <h2 class="font-headline-lg text-headline-lg text-primary">أكثر الطلبات تميزاً</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      {% for product in featured_products %}
+        {% include 'components/product_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

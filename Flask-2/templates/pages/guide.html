@@ -1,0 +1,20 @@
+{% extends 'layouts/base.html' %}
+{% block title %}الدليل - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-background min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-12">
+      <h1 class="font-headline-lg text-headline-lg text-primary">دليل القهوة</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mt-6">اكتشف كيف تختار القهوة المناسبة وتستمتع بكل نكهة بطرق تحضير مختلفة.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+      {% for section in guide_sections %}
+      <div class="rounded-xl border border-outline-variant/10 bg-surface-container p-8">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">{{ section.title }}</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-4">{{ section.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

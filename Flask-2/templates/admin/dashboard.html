@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المعلومات</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+    <main>
+        {% include 'admin/partials/nav.html' %}
+        <section class="hero-panel" style="padding-bottom: 2rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                <div>
+                    <span style="display:inline-block;padding:0.45rem 0.95rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-size:0.92rem;">إحصائيات الإدارة</span>
+                    <h1 style="margin:1rem 0 0;">مرحباً بك في لوحة التحكم</h1>
+                    <p style="max-width:720px;margin-top:1rem;color:var(--muted);line-height:1.8;">في هذه اللوحة يمكنك إدارة متجرك بكفاءة أعلى، مراقبة الطلبات، العملاء، والمخزون، وتنفيذ الإجراءات بسرعة وسهولة.</p>
+                </div>
+                <div style="min-width:240px;display:flex;gap:0.75rem;align-items:center;justify-content:flex-end;">
+                    <a href="{{ url_for('admin_logout') }}" style="padding:0.95rem 1.4rem;border-radius:999px;background:rgba(248,113,113,0.12);color:#fecaca;font-weight:700;">تسجيل خروج</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-shell dashboard-grid">
+            <article class="login-panel dashboard-stat-card">
+                <div>
+                    <h2>المنتجات</h2>
+                    <p>إجمالي المنتجات الحالية</p>
+                </div>
+                <span class="stat-value">{{ total_products }}</span>
+            </article>
+            <article class="login-panel dashboard-stat-card">
+                <div>
+                    <h2>الطلبات</h2>
+                    <p>عدد الطلبات المسجلة</p>
+                </div>
+                <span class="stat-value stat-orders">{{ total_orders }}</span>
+            </article>
+            <article class="login-panel dashboard-stat-card">
+                <div>
+                    <h2>العملاء</h2>
+                    <p>عدد العملاء المسجلين</p>
+                </div>
+                <span class="stat-value stat-customers">{{ total_customers }}</span>
+            </article>
+            <article class="login-panel dashboard-stat-card dashboard-revenue-card">
+                <div>
+                    <h2>إجمالي الإيرادات</h2>
+                    <p>الإيرادات من الطلبات المكتملة</p>
+                </div>
+                <span class="stat-value stat-revenue">{{ total_revenue | round(2) }} ر.س</span>
+            </article>
+
+            <article class="login-panel">
+                <h2 style="font-size:1.45rem;margin-bottom:1rem;">أحدث الطلبات</h2>
+                {% if recent_orders %}
+                    <table style="width:100%;border-collapse:collapse;color:var(--text);">
+                        <thead>
+                            <tr style="text-align:right;border-bottom:1px solid rgba(148,163,184,0.16);">
+                                <th style="padding:0.95rem 0.5rem;font-weight:700;color:#cbd5e1;">رقم الطلب</th>
+                                <th style="padding:0.95rem 0.5rem;font-weight:700;color:#cbd5e1;">العميل</th>
+                                <th style="padding:0.95rem 0.5rem;font-weight:700;color:#cbd5e1;">الحالة</th>
+                                <th style="padding:0.95rem 0.5rem;font-weight:700;color:#cbd5e1;">المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                                <tr style="border-bottom:1px solid rgba(148,163,184,0.08);">
+                                    <td style="padding:0.9rem 0.5rem;">#{{ order.id }}</td>
+                                    <td style="padding:0.9rem 0.5rem;">{{ order.customer.name if order.customer else 'غير معروف' }}</td>
+                                    <td style="padding:0.9rem 0.5rem;color:var(--muted);">{{ order.status }}</td>
+                                    <td style="padding:0.9rem 0.5rem;">{{ order.total_amount | round(2) }} ر.س</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p style="color:var(--muted);">لا توجد طلبات حديثة حتى الآن.</p>
+                {% endif %}
+            </article>
+
+            <article class="login-panel" style="padding:1.75rem;">
+                <h2 style="font-size:1.45rem;margin-bottom:1rem;">منتجات منخفضة المخزون</h2>
+                {% if low_stock_products %}
+                    <ul class="dashboard-low-stock-list">
+                        {% for product in low_stock_products %}
+                            <li>
+                                <div class="low-stock-item">
+                                    <strong>{{ product.name }}</strong>
+                                    <span>{{ product.stock_quantity }} وحدة</span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p style="color:var(--muted);">المخزون في حالة جيدة. لا توجد منتجات منخفضة حالياً.</p>
+                {% endif %}
+            </article>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<nav class="admin-nav" aria-label="التنقل داخل لوحة الإدارة">
+    <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">لوحة التحكم</a>
+    <a href="{{ url_for('admin_products') }}" class="{% if request.endpoint in ['admin_products', 'admin_create_product', 'admin_edit_product'] %}active{% endif %}">المنتجات</a>
+    <a href="{{ url_for('admin_orders') }}" class="{% if request.endpoint in ['admin_orders', 'admin_order_detail'] %}active{% endif %}">الطلبات</a>
+    <a href="{{ url_for('admin_customers') }}" class="{% if request.endpoint == 'admin_customers' %}active{% endif %}">العملاء</a>
+    <a href="{{ url_for('admin_categories') }}" class="{% if request.endpoint in ['admin_categories', 'admin_edit_category'] %}active{% endif %}">الفئات</a>
+</nav>

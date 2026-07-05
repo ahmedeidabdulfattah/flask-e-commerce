@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}رشفان - قهوة مختصة{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#5d3a26",
+              "inverse-on-surface": "#f3e8dc",
+              "surface-container-lowest": "#120d09",
+              "primary": "#d8b283",
+              "on-primary": "#24150f",
+              "secondary": "#c89b5d",
+              "accent-soft": "#8fbf9b",
+              "on-surface": "#f5eadf",
+              "inverse-primary": "#7d573d",
+              "surface": "#17110d",
+              "secondary-fixed": "#3e2919",
+              "surface-dim": "#17110d",
+              "on-surface-variant": "#cdb9a4",
+              "primary-container": "#2b1d16",
+              "on-secondary": "#24150f",
+              "surface-container": "#1f1712",
+              "error-container": "#4a211f",
+              "tertiary-container": "#2a211d",
+              "on-secondary-fixed": "#f2d9b2",
+              "on-tertiary-fixed-variant": "#d0c0b4",
+              "on-tertiary": "#f3e4d8",
+              "surface-container-high": "#261d18",
+              "secondary-fixed-dim": "#6b4428",
+              "on-tertiary-container": "#e2d3c4",
+              "secondary-container": "#3b281c",
+              "tertiary-fixed": "#2f2925",
+              "on-primary-fixed": "#f7e5d1",
+              "on-secondary-fixed-variant": "#f6ddbb",
+              "tertiary-fixed-dim": "#4a3c33",
+              "outline-variant": "#5b473b",
+              "surface-bright": "#241b16",
+              "surface-container-low": "#1a1410",
+              "inverse-surface": "#f3e8dc",
+              "on-background": "#f5eadf",
+              "on-error": "#ffd7d0",
+              "on-error-container": "#ffb4ab",
+              "primary-fixed": "#3a261d",
+              "on-secondary-container": "#f6ddbb",
+              "surface-container-highest": "#30251e",
+              "surface-variant": "#2b211d",
+              "surface-tint": "#d8b283",
+              "outline": "#8d7663",
+              "tertiary": "#8e7b6d",
+              "on-primary-container": "#f3dfc7",
+              "on-tertiary-fixed": "#f6ebdf",
+              "on-primary-fixed-variant": "#f6ddbb",
+              "background": "#120d09",
+              "error": "#cf6679"
+            },
+            borderRadius: {
+              DEFAULT: '0.125rem',
+              lg: '0.25rem',
+              xl: '0.5rem',
+              full: '0.75rem'
+            },
+            spacing: {
+              'container-max-width': '1200px',
+              gutter: '24px',
+              'base-unit': '8px',
+              'margin-desktop': '64px',
+              'margin-mobile': '16px'
+            },
+            fontFamily: {
+              'body-lg': ['IBM Plex Sans Arabic'],
+              'body-md': ['IBM Plex Sans Arabic'],
+              'headline-lg-mobile': ['Playfair Display'],
+              'headline-xl': ['Playfair Display'],
+              'headline-lg': ['Playfair Display'],
+              'label-md': ['IBM Plex Sans Arabic']
+            },
+            fontSize: {
+              'body-lg': ['18px', {lineHeight: '28px', fontWeight: '400'}],
+              'body-md': ['16px', {lineHeight: '24px', fontWeight: '400'}],
+              'headline-lg-mobile': ['28px', {lineHeight: '36px', fontWeight: '600'}],
+              'headline-xl': ['48px', {lineHeight: '60px', fontWeight: '700'}],
+              'headline-lg': ['32px', {lineHeight: '40px', fontWeight: '600'}],
+              'label-md': ['14px', {lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500'}]
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body class="antialiased selection:bg-secondary/30 selection:text-secondary">
+    {% include 'partials/navbar.html' %}
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    {% include 'partials/footer.html' %}
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/navigation.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

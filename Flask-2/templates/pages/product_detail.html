@@ -1,0 +1,22 @@
+{% extends 'layouts/base.html' %}
+{% block title %}{{ product.name }} - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-[#120d09] min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+      <div class="overflow-hidden rounded-xl bg-[#1f1712] border border-[#4f3b2c] shadow-[0_18px_45px_rgba(0,0,0,0.35)] p-2">
+        <img class="w-full h-[420px] object-cover rounded-lg" src="{{ url_for('static', filename=product.image_url) if product.image_url else 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80' }}" alt="{{ product.name }}" />
+      </div>
+      <div class="space-y-6">
+        <h1 class="font-headline-lg text-headline-lg text-[#f3dfc7]">{{ product.name }}</h1>
+        <p class="font-body-lg text-body-lg text-[#cdb9a4] leading-relaxed">{{ product.description }}</p>
+        <div class="text-[#d8b283] font-headline-lg-mobile text-headline-lg-mobile">{{ product.price | format_currency }}</div>
+        <div class="flex gap-4 flex-wrap">
+          <a href="{{ url_for('cart_page') }}" class="inline-flex items-center justify-center rounded px-6 py-3 bg-[#c89b5d] text-[#1a120c] hover:bg-[#d8b283] transition">أضف إلى السلة</a>
+          <a href="{{ url_for('checkout_page') }}" class="inline-flex items-center justify-center rounded px-6 py-3 border border-[#5b473b] text-[#f2d9b2] bg-[#1f1712] hover:bg-[#2b211d] transition">إتمام الشراء</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

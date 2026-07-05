@@ -1,0 +1,19 @@
+{% extends 'layouts/base.html' %}
+{% block title %}الأسئلة الشائعة - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-background min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-12">
+      <h1 class="font-headline-lg text-headline-lg text-primary">الأسئلة الشائعة</h1>
+    </div>
+    <div class="space-y-4">
+      {% for item in faq_items %}
+      <div class="rounded-xl border border-outline-variant/10 bg-surface-container p-6">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">{{ item.question }}</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-3">{{ item.answer }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

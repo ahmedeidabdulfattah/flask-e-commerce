@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الفئات</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+    <main>
+        {% include 'admin/partials/nav.html' %}
+        <section class="hero-panel" style="padding-bottom: 2rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                <div>
+                    <span style="display:inline-block;padding:0.45rem 0.95rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-size:0.92rem;">إدارة الفئات</span>
+                    <h1 style="margin:1rem 0 0;">تنظيم المنتجات بالفئات</h1>
+                    <p style="max-width:720px;margin-top:1rem;color:var(--muted);line-height:1.8;">أضف أو راجع الفئات التي تنظم منتجاتك في المتجر بطريقة واضحة وسهلة.</p>
+                </div>
+                <div style="min-width:240px;display:flex;gap:0.75rem;align-items:center;justify-content:flex-end;">
+                    <a href="{{ url_for('admin_dashboard') }}" style="padding:0.95rem 1.4rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-weight:700;">العودة للوحة</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-shell" style="grid-template-columns:1fr;gap:1.25rem;">
+            <article class="login-panel" style="padding:1.75rem;">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="alert-box" style="margin-bottom:1rem;">
+                            {% for category, message in messages %}
+                                <div>{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <h2 style="font-size:1.45rem;margin-bottom:0.6rem;">{% if edit_category %}تعديل الفئة{% else %}إضافة فئة جديدة{% endif %}</h2>
+                        <p style="margin:0;color:var(--muted);">{% if edit_category %}حدّث بيانات الفئة الحالية مع الحفاظ على تنظيم المنتجات.{% else %}أنشئ فئة جديدة لتنظيم منتجاتك.{% endif %}</p>
+                    </div>
+                    <form method="post" action="{% if edit_category %}{{ url_for('admin_edit_category', category_id=edit_category.id) }}{% else %}{{ url_for('admin_create_category') }}{% endif %}" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+                        <input type="text" name="name" placeholder="اسم الفئة" value="{{ edit_category.name if edit_category else '' }}" required style="min-width:220px;">
+                        <textarea name="description" placeholder="وصف الفئة" rows="1" style="min-width:260px;">{{ edit_category.description if edit_category else '' }}</textarea>
+                        <button type="submit" style="min-width:140px;">{% if edit_category %}حفظ التعديلات{% else %}إضافة{% endif %}</button>
+                        {% if edit_category %}
+                            <a href="{{ url_for('admin_categories') }}" style="display:inline-flex;align-items:center;justify-content:center;padding:0.95rem 1.4rem;border-radius:999px;background:rgba(148,163,184,0.16);color:var(--text);font-weight:700;">إلغاء</a>
+                        {% endif %}
+                    </form>
+                </div>
+            </article>
+
+            <article class="login-panel" style="padding:1.75rem;overflow-x:auto;">
+                <h2 style="font-size:1.45rem;margin-bottom:1rem;">قائمة الفئات</h2>
+                {% if categories %}
+                    <table style="width:100%;border-collapse:collapse;color:var(--text);">
+                        <thead>
+                            <tr style="text-align:right;border-bottom:1px solid rgba(148,163,184,0.16);">
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">اسم الفئة</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">الوصف</th>
+                                <th style="padding:0.95rem 0.75rem;font-weight:700;color:#cbd5e1;">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for category in categories %}
+                                <tr style="border-bottom:1px solid rgba(148,163,184,0.08);">
+                                    <td style="padding:0.95rem 0.75rem;">{{ category.name }}</td>
+                                    <td style="padding:0.95rem 0.75rem;color:var(--muted);">{{ category.description or 'لا يوجد وصف' }}</td>
+                                    <td style="padding:0.95rem 0.75rem;">
+                                        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:flex-end;">
+                                            <a href="{{ url_for('admin_edit_category', category_id=category.id) }}" style="color:var(--accent);">تعديل</a>
+                                            <form method="post" action="{{ url_for('admin_delete_category', category_id=category.id) }}" style="display:inline;" onsubmit="return confirm('هل أنت متأكد من حذف هذه الفئة؟');">
+                                                <button type="submit" style="background:none;border:none;color:#fda4af;padding:0;cursor:pointer;">حذف</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p style="color:var(--muted);">لا توجد فئات حتى الآن.</p>
+                {% endif %}
+            </article>
+        </div>
+    </main>
+</body>
+</html>

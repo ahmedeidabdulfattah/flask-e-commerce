@@ -1,0 +1,13 @@
+:root {
+  --bg: #1a110e;
+  --surface: #1a110e;
+  --surface-container: #271d1a;
+  --surface-container-lowest: #140c09;
+  --primary: #d8c2b9;
+  --secondary: #d7c4a6;
+  --text: #f1dfd8;
+  --muted: #d2c4be;
+  --accent: #4C9B75;
+  --radius: 0.5rem;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}

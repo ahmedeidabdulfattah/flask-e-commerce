@@ -1,0 +1,3 @@
+h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', 'IBM Plex Sans Arabic', serif; letter-spacing: 0.01em; }
+.font-headline-xl, .font-headline-lg, .font-headline-lg-mobile { font-family: 'Playfair Display', serif; }
+.font-body-lg, .font-body-md, .font-label-md { font-family: 'IBM Plex Sans Arabic', sans-serif; }

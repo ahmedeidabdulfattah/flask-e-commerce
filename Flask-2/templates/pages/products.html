@@ -1,0 +1,17 @@
+{% extends 'layouts/base.html' %}
+{% block title %}المتجر - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-background min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-12">
+      <span class="text-secondary tracking-widest uppercase font-label-md text-label-md mb-4 block opacity-80">المتجر</span>
+      <h1 class="font-headline-lg text-headline-lg text-primary">اكتشف مجموعة قهوة مختصة</h1>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      {% for product in products %}
+        {% include 'components/product_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

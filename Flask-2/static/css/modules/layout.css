@@ -1,0 +1,15 @@
+.max-w-container-max-width { max-width: 1200px; }
+.px-margin-mobile { padding-left: 1rem; padding-right: 1rem; }
+.px-margin-desktop { padding-left: 4rem; padding-right: 4rem; }
+.gap-gutter { gap: 1.5rem; }
+.bg-background { background-color: var(--bg); }
+.bg-surface-container { background-color: var(--surface-container); }
+.bg-surface-container-lowest { background-color: var(--surface-container-lowest); }
+.border-outline-variant\/10 { border-color: rgba(255, 255, 255, 0.08); }
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-on-surface { color: var(--text); }
+.text-on-surface-variant { color: #d2c4be; }
+.text-on-secondary { color: #3a2f1a; }
+.text-primary-fixed-dim { color: #d8c2b9; }
+.text-on-tertiary-container { color: #7e7d7b; }

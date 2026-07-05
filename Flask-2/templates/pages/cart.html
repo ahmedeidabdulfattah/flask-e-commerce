@@ -1,0 +1,16 @@
+{% extends 'layouts/base.html' %}
+{% block title %}السلة - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-background min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-12">
+      <h1 class="font-headline-lg text-headline-lg text-primary">سلة التسوق</h1>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-4">محتويات الطلب الخاصة بك جاهزة للمتابعة.</p>
+    </div>
+    <div class="rounded-xl border border-outline-variant/10 bg-surface-container p-8 text-center">
+      <p class="font-body-lg text-body-lg text-on-surface-variant">لا توجد عناصر في السلة حالياً.</p>
+      <a href="{{ url_for('products_page') }}" class="mt-6 inline-flex items-center justify-center rounded px-6 py-3 bg-secondary text-on-secondary">تصفح المنتجات</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

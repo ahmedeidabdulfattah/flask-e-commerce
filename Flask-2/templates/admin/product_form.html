@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if product %}تعديل المنتج{% else %}إضافة منتج{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+    <main>
+        {% include 'admin/partials/nav.html' %}
+        <section class="hero-panel" style="padding-bottom: 2rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                <div>
+                    <span style="display:inline-block;padding:0.45rem 0.95rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-size:0.92rem;">إدارة المنتجات</span>
+                    <h1 style="margin:1rem 0 0;">{% if product %}تعديل المنتج{% else %}إضافة منتج جديد{% endif %}</h1>
+                    <p style="max-width:720px;margin-top:1rem;color:var(--muted);line-height:1.8;">أدخل بيانات المنتج وأرفق صورة إن وجدت، ثم احفظ التغييرات.</p>
+                </div>
+                <div style="min-width:240px;display:flex;gap:0.75rem;align-items:center;justify-content:flex-end;">
+                    <a href="{{ url_for('admin_products') }}" style="padding:0.95rem 1.4rem;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-weight:700;">العودة للقائمة</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-shell" style="grid-template-columns:1fr;gap:1.25rem;">
+            <article class="login-panel" style="padding:1.75rem;">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="alert-box" style="margin-bottom:1rem;">
+                            {% for category, message in messages %}
+                                <div>{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <form method="post" enctype="multipart/form-data" action="{% if product %}{{ url_for('admin_edit_product', product_id=product.id) }}{% else %}{{ url_for('admin_create_product') }}{% endif %}">
+                    <div class="form-group">
+                        <label for="name">اسم المنتج</label>
+                        <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">الوصف</label>
+                        <textarea id="description" name="description" rows="4">{{ product.description if product else '' }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">السعر</label>
+                        <input type="number" step="0.01" id="price" name="price" value="{{ product.price if product else '' }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock_quantity">الكمية المتوفرة</label>
+                        <input type="number" id="stock_quantity" name="stock_quantity" value="{{ product.stock_quantity if product else 0 }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category_id">الفئة</label>
+                        <select id="category_id" name="category_id" required>
+                            <option value="">اختر فئة</option>
+                            {% for category in categories %}
+                                <option value="{{ category.id }}" {% if product and product.category_id == category.id %}selected{% endif %}>{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">صورة المنتج</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                    </div>
+
+                    {% if product %}
+                        <div class="form-group">
+                            <label for="is_active">الحالة</label>
+                            <select id="is_active" name="is_active">
+                                <option value="1" {% if product.is_active %}selected{% endif %}>نشط</option>
+                                <option value="0" {% if not product.is_active %}selected{% endif %}>غير نشط</option>
+                            </select>
+                        </div>
+                    {% endif %}
+
+                    <button type="submit">حفظ</button>
+                </form>
+            </article>
+        </div>
+    </main>
+</body>
+</html>

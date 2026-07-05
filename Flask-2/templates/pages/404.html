@@ -1,0 +1,11 @@
+{% extends 'layouts/base.html' %}
+{% block title %}الصفحة غير موجودة - رشفان{% endblock %}
+{% block content %}
+<section class="py-24 bg-background min-h-screen">
+  <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop text-center">
+    <h1 class="font-headline-xl text-headline-xl text-primary">404</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant mt-6">الصفحة التي تبحث عنها غير متاحة حالياً.</p>
+    <a href="{{ url_for('home_page') }}" class="mt-8 inline-flex items-center justify-center rounded px-6 py-3 bg-secondary text-on-secondary">العودة للرئيسية</a>
+  </div>
+</section>
+{% endblock %}
