@@ -24,9 +24,9 @@ def create_app():
     @app.template_filter('format_currency')
     def format_currency(value):
         try:
-            return f"{float(value):,.2f} ر.س"
+            return f"{float(value):,.2f} ج.م"
         except (ValueError, TypeError):
-            return "0.00 ر.س"
+            return "0.00 ج.م"
 
     @app.template_filter('format_date')
     def format_date(value):
@@ -37,7 +37,7 @@ def create_app():
     # middleware للتحقق من تسجيل الدخول
     @app.before_request
     def require_login():
-        allowed_routes = ['login', 'static']
+        allowed_routes = {'login', 'static', 'admin_login', 'admin_logout', 'index'}
         if request.endpoint and 'admin' in request.endpoint and request.endpoint not in allowed_routes:
             if 'admin_logged_in' not in session:
                 return redirect(url_for('admin_login'))
@@ -45,7 +45,170 @@ def create_app():
     # Root route
     @app.route('/')
     def index():
-        return redirect(url_for('admin_login'))
+        products_list = get_catalog_products()[:3]
+        return render_template('index.html', products=products_list)
+
+    def serialize_product(product):
+        if isinstance(product, dict):
+            return product
+        return {
+            'id': product.id,
+            'name': product.name,
+            'description': product.description or 'منتج فاخر من مجموعة رشفان.',
+            'price': float(product.price),
+            'stock_quantity': product.stock_quantity,
+            'image_url': product.image_url,
+            'category_id': product.category_id,
+            'is_active': product.is_active,
+        }
+
+    def get_catalog_products():
+        products = Product.query.filter_by(is_active=True).order_by(Product.created_at.desc()).all()
+        if products:
+            return [serialize_product(product) for product in products]
+
+        return [
+            {
+                'id': 1,
+                'name': 'رشفان اليمني الأصيل',
+                'description': 'حبوب يمنية نادرة مع نكهات فواكه مجففة وشوكولاتة داكنة.',
+                'price': 180,
+                'stock_quantity': 12,
+                'image_url': 'assets/product_yemeni.png',
+            },
+            {
+                'id': 2,
+                'name': 'رشفان الحجازي الملكي',
+                'description': 'بن عربي محمص بعناية مع الهيل والزعفران لفخامة عربية.',
+                'price': 160,
+                'stock_quantity': 8,
+                'image_url': 'assets/product_hijazi.png',
+            },
+            {
+                'id': 3,
+                'name': 'رشفان المشرق الفاخر',
+                'description': 'خلطة متوازنة بين الحلاوة والبهارات لتمنحك كوباً متكاملاً.',
+                'price': 200,
+                'stock_quantity': 5,
+                'image_url': 'assets/hero-1.mp4',
+            },
+        ]
+
+    def get_product_by_id(product_id):
+        product = Product.query.get(product_id)
+        if product:
+            return serialize_product(product)
+
+        for product in get_catalog_products():
+            if product['id'] == product_id:
+                return product
+        return None
+
+    def get_cart_items():
+        cart = session.get('cart', {})
+        items = []
+        for product_id, quantity in cart.items():
+            product = get_product_by_id(int(product_id))
+            if not product:
+                continue
+            quantity = max(int(quantity), 0)
+            if quantity <= 0:
+                continue
+            items.append({
+                'product': product,
+                'quantity': quantity,
+                'line_total': float(product['price']) * quantity,
+            })
+        return items
+
+    def get_cart_summary():
+        items = get_cart_items()
+        subtotal = sum(item['line_total'] for item in items)
+        shipping = 0 if subtotal >= 200 else 25
+        total = subtotal + shipping
+        return {
+            'items': items,
+            'subtotal': subtotal,
+            'shipping': shipping,
+            'total': total,
+            'count': sum(item['quantity'] for item in items),
+        }
+
+    @app.context_processor
+    def inject_cart_context():
+        summary = get_cart_summary()
+        return {
+            'cart_count': summary['count'],
+            'cart_total': summary['total'],
+        }
+
+    @app.route('/products')
+    def products():
+        products_list = get_catalog_products()
+        return render_template('products.html', products=products_list)
+
+    @app.route('/products/<int:product_id>')
+    def product_detail(product_id):
+        product = get_product_by_id(product_id)
+        if not product:
+            flash('المنتج غير موجود.', 'error')
+            return redirect(url_for('products'))
+        return render_template('product_detail.html', product=product)
+
+    @app.route('/cart', methods=['GET'])
+    def cart():
+        summary = get_cart_summary()
+        return render_template('cart.html', cart=summary)
+
+    @app.route('/cart/add/<int:product_id>', methods=['POST'])
+    def add_to_cart(product_id):
+        product = get_product_by_id(product_id)
+        if not product:
+            flash('المنتج غير متاح.', 'error')
+            return redirect(url_for('products'))
+
+        cart = session.get('cart', {})
+        cart[str(product_id)] = cart.get(str(product_id), 0) + 1
+        session['cart'] = cart
+        flash(f'تمت إضافة {product["name"]} إلى السلة.', 'success')
+        return redirect(request.referrer or url_for('products'))
+
+    @app.route('/cart/update/<int:product_id>', methods=['POST'])
+    def update_cart(product_id):
+        quantity = int(request.form.get('quantity', 0) or 0)
+        cart = session.get('cart', {})
+        if quantity <= 0:
+            cart.pop(str(product_id), None)
+        else:
+            cart[str(product_id)] = quantity
+        session['cart'] = cart
+        return redirect(url_for('cart'))
+
+    @app.route('/cart/remove/<int:product_id>', methods=['POST'])
+    def remove_from_cart(product_id):
+        cart = session.get('cart', {})
+        cart.pop(str(product_id), None)
+        session['cart'] = cart
+        flash('تمت إزالة المنتج من السلة.', 'success')
+        return redirect(url_for('cart'))
+
+    @app.route('/checkout', methods=['GET', 'POST'])
+    def checkout():
+        summary = get_cart_summary()
+        if not summary['items']:
+            flash('السلة فارغة، أضف منتجات أولاً.', 'error')
+            return redirect(url_for('cart'))
+
+        if request.method == 'POST':
+            session['cart'] = {}
+            flash('تمت معالجة طلبك بنجاح! سنقوم بالتواصل معك قريباً.', 'success')
+            return redirect(url_for('checkout_success'))
+
+        return render_template('checkout.html', cart=summary)
+
+    @app.route('/checkout/success')
+    def checkout_success():
+        return render_template('checkout_success.html')
 
     # Routes Authentication
     @app.route('/admin/login', methods=['GET', 'POST'])

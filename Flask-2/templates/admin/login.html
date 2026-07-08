@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تسجيل الدخول للإدارة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: min(90%, 400px);
+        }
+        h1 { margin-top: 0; text-align: center; }
+        form { display: flex; flex-direction: column; gap: 0.8rem; }
+        label { font-weight: bold; }
+        input {
+            padding: 0.8rem;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .messages { margin-bottom: 1rem; }
+        .message.error { color: #b91c1c; }
+        .message.success { color: #15803d; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>تسجيل الدخول للإدارة</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages">
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('admin_login') }}">
+            <label for="username">اسم المستخدم</label>
+            <input id="username" name="username" required>
+
+            <label for="password">كلمة المرور</label>
+            <input id="password" name="password" type="password" required>
+
+            <button type="submit">دخول</button>
+        </form>
+    </div>
+</body>
+</html>

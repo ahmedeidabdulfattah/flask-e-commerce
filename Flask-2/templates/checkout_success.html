@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="container">
+    <div class="empty-state">
+      <div class="section-eyebrow">
+        <span class="rule" aria-hidden="true"></span>
+        <span>تمت العملية بنجاح</span>
+      </div>
+      <h1>شكراً لك على طلبك</h1>
+      <p>سنقوم بالتواصل معك خلال وقت قصير لتأكيد الطلب وتزويدك ببيانات التوصيل.</p>
+      <a class="btn-solid-primary" href="{{ url_for('products') }}">متابعة التسوق</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

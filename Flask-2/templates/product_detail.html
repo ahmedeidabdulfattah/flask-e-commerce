@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="container">
+    <div class="detail-layout">
+      <div class="detail-media">
+        {% if product.image_url and product.image_url.endswith('.mp4') %}
+          <video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename=product.image_url) }}" type="video/mp4">
+          </video>
+        {% else %}
+          {% if product.image_url %}
+            <img src="{{ url_for('static', filename=product.image_url) }}" alt="{{ product.name }}">
+          {% else %}
+            <img src="{{ url_for('static', filename='assets/product_yemeni.png') }}" alt="{{ product.name }}">
+          {% endif %}
+        {% endif %}
+      </div>
+
+      <div class="detail-content">
+        <div class="section-eyebrow">
+          <span class="rule" aria-hidden="true"></span>
+          <span>تفاصيل المنتج</span>
+        </div>
+        <h1>{{ product.name }}</h1>
+        <p class="detail-lead">{{ product.description }}</p>
+
+        <div class="detail-meta">
+          <div>
+            <span class="detail-label">السعر</span>
+            <strong class="detail-value">{{ product.price|round(2) }} جنيه</strong>
+          </div>
+          <div>
+            <span class="detail-label">المخزون</span>
+            <strong class="detail-value">{{ product.stock_quantity }} قطعة</strong>
+          </div>
+        </div>
+
+        <div class="detail-features">
+          <div class="feature-pill">بن أصيل</div>
+          <div class="feature-pill">توصيل سريع</div>
+          <div class="feature-pill">تغليف فاخر</div>
+        </div>
+
+        <div class="product-actions">
+          <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+            <button class="btn-solid-primary" type="submit">أضف للسلة</button>
+          </form>
+          <a class="btn-ghost-primary" href="{{ url_for('products') }}">العودة للمجموعة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

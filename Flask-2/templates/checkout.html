@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="container">
+    <div class="page-hero">
+      <div class="section-eyebrow">
+        <span class="rule" aria-hidden="true"></span>
+        <span>الدفع</span>
+      </div>
+      <h1>أكمل عملية الدفع</h1>
+      <p>ادخل بياناتك وسنرسل طلبك إلى أقرب وقت ممكن.</p>
+    </div>
+
+    <div class="checkout-layout">
+      <form class="checkout-form" method="post">
+        <label>
+          الاسم الكامل
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          البريد الإلكتروني
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          رقم الهاتف
+          <input type="tel" name="phone" required>
+        </label>
+        <label>
+          العنوان
+          <textarea name="address" rows="4" required></textarea>
+        </label>
+        <label>
+          ملاحظات
+          <textarea name="notes" rows="3"></textarea>
+        </label>
+        <button class="btn-solid-primary" type="submit">إتمام الطلب</button>
+      </form>
+
+      <aside class="cart-summary">
+        <h2>ملخص الدفع</h2>
+        <div class="summary-row"><span>المجموع الفرعي</span><strong>{{ cart['subtotal']|round(2) }} جنيه</strong></div>
+        <div class="summary-row"><span>الشحن</span><strong>{{ cart['shipping']|round(2) }} جنيه</strong></div>
+        <div class="summary-row summary-row--total"><span>الإجمالي</span><strong>{{ cart['total']|round(2) }} جنيه</strong></div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
