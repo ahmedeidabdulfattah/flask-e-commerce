@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>رشفان | متجر القهوة الفاخر</title>
+<meta name="description" content="متجر رشفان يقدم القهوة الفاخرة من اليمن والحجاز مع تجربة تسوق أنيقة ومريحة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sections.css') }}">
+</head>
+<body>
+<a href="#content" class="skip-link">تخطَّ إلى المحتوى</a>
+
+
+
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a class="navbar__logo-btn" href="{{ url_for('index') }}" aria-label="الرئيسية" style="
+    background-color: bisque;
+    width: 50px;
+    border-radius: 50%;
+">
+      <span class="rushfan-logo" aria-hidden="true">
+        <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="رشفان-" />
+       
+      </span>
+      <!-- Fallback text-only SVG kept for accessibility and no-style-impact if image missing -->
+      <svg class="navbar-logo-fallback" viewBox="0 0 200 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <text x="100" y="55" font-family="Aref Ruqaa, serif" font-size="60" font-weight="bold" text-anchor="middle" letter-spacing="2">رشفان</text>
+      </svg>
+    </a>
+
+    <nav class="navbar__links" dir="rtl">
+      <a class="nav-link" href="{{ url_for('index') }}">الرئيسية</a>
+      <a class="nav-link" href="{{ url_for('products') }}">المنتجات</a>
+      <a class="nav-link nav-link--cart" href="{{ url_for('cart') }}">
+        السلة
+        {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+      </a>
+      <a class="nav-link" href="{{ url_for('checkout') }}">الدفع</a>
+    </nav>
+
+    <a class="navbar__cta" href="{{ url_for('products') }}">تسوق الآن</a>
+
+    <button class="navbar__toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu__nav" dir="rtl">
+    <a href="{{ url_for('index') }}">الرئيسية</a>
+    <a href="{{ url_for('products') }}">المنتجات</a>
+    <a href="{{ url_for('cart') }}">السلة{% if cart_count %} ({{ cart_count }}){% endif %}</a>
+    <a href="{{ url_for('checkout') }}">الدفع</a>
+  </nav>
+</div>
+
+
+
+
+<main id="content">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack container">
+        {% for category, message in messages %}
+          <div class="flash flash--{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg viewBox="0 0 200 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <text x="100" y="55" font-family="Aref Ruqaa, serif" font-size="60" font-weight="bold" text-anchor="middle" letter-spacing="2">رشفان</text>
+        </svg>
+        <p>قهوة فاخرة من اليمن والحجاز، تُقدَّم مع روح الضيافة العربية.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-links-col">
+          <h4>استكشف</h4>
+          <a href="{{ url_for('products') }}">المنتجات</a>
+          <a href="{{ url_for('cart') }}">السلة</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>الدعم</h4>
+          <a href="{{ url_for('checkout') }}">الدفع</a>
+          <a href="{{ url_for('index') }}">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footerYear"></span> رشفان. جميع الحقوق محفوظة.</p>
+      <div class="footer-social">
+        <a href="#">انستغرام</a>
+        <a href="#">واتساب</a>
+        <a href="#">تويتر</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

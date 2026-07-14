@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="container">
+    <div class="page-hero">
+      <div class="section-eyebrow">
+        <span class="rule" aria-hidden="true"></span>
+        <span>سلة التسوق</span>
+      </div>
+      <h1>محتويات سلة الطلبات</h1>
+      <p>تابع طلبك بسهولة واطلب ما يناسبك من مجموعة رشفان.</p>
+    </div>
+
+    {% if cart['items'] %}
+    <div class="cart-layout">
+      <div class="cart-items">
+        {% for item in cart['items'] %}
+        <article class="cart-item">
+          <div class="cart-item__info">
+            <h3>{{ item['product']['name'] }}</h3>
+            <p>{{ item['product']['description'] }}</p>
+          </div>
+          <div class="cart-item__actions">
+            <form method="post" action="{{ url_for('update_cart', product_id=item['product']['id']) }}" class="quantity-form">
+              <label class="sr-only" for="quantity-{{ item['product']['id'] }}">الكمية</label>
+              <input id="quantity-{{ item['product']['id'] }}" name="quantity" type="number" min="0" value="{{ item['quantity'] }}">
+              <button type="submit" class="btn-ghost-primary">تحديث</button>
+            </form>
+            <form method="post" action="{{ url_for('remove_from_cart', product_id=item['product']['id']) }}">
+              <button type="submit" class="btn-solid-primary">حذف</button>
+            </form>
+          </div>
+          <div class="cart-item__price">{{ item['line_total']|round(2) }} جنيه</div>
+        </article>
+        {% endfor %}
+      </div>    
+
+      <aside class="cart-summary">
+        <h2>ملخص الطلب</h2>
+        <div class="summary-row"><span>المجموع الفرعي</span><strong>{{ cart['subtotal']|round(2) }} جنيه</strong></div>
+        <div class="summary-row"><span>الشحن</span><strong>{{ cart['shipping']|round(2) }} جنيه</strong></div>
+        <div class="summary-row summary-row--total"><span>الإجمالي</span><strong>{{ cart['total']|round(2) }} جنيه</strong></div>
+        <a class="btn-solid-primary" href="{{ url_for('checkout') }}">متابعة للدفع</a>
+      </aside>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h2>السلة فارغة حالياً</h2>
+      <p>اكتشف منتجاتنا الفاخرة وأضف المفضلة لديك.</p>
+      <a class="btn-solid-primary" href="{{ url_for('products') }}">تصفح المنتجات</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>رشفان | قهوة فاخرة</title>
+<meta name="description" content="رشفان | قهوة فاخرة — تجربة قهوة حرفية فاخرة من قمم جبال اليمن والحجاز.">
+<meta property="og:title" content="رشفان | قهوة فاخرة">
+<meta property="og:description" content="رشفان | قهوة فاخرة — تجربة قهوة حرفية فاخرة من قمم جبال اليمن والحجاز.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }} ">
+
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }} ">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }} ">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }} ">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sections.css') }} ">
+
+
+</head>
+<body>
+
+<a href="#hero" class="skip-link">تخطَّ إلى المحتوى</a>
+
+
+
+<!-- ============ NAVBAR ============ -->
+
+
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+
+
+     <a class="navbar__logo-btn" href="{{ url_for('index') }}" aria-label="الرئيسية" style="
+    background-color: bisque;
+    width: 50px;
+    border-radius: 50%;
+">
+      <span class="rushfan-logo" aria-hidden="true">
+        <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="رشفان-" />
+       
+      </span>
+      <!-- Fallback text-only SVG kept for accessibility and no-style-impact if image missing -->
+      <svg class="navbar-logo-fallback" viewBox="0 0 200 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <text x="100" y="55" font-family="Aref Ruqaa, serif" font-size="60" font-weight="bold" text-anchor="middle" letter-spacing="2">رشفان</text>
+      </svg>
+    </a>
+
+    <nav class="navbar__links" dir="rtl">
+      <a class="nav-link" href="{{ url_for('index') }}">الرئيسية</a>
+      <a class="nav-link" href="{{ url_for('products') }}">المنتجات</a>
+      <a class="nav-link nav-link--cart" href="{{ url_for('cart') }}">
+        السلة
+        {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+      </a>
+      <a class="nav-link" href="{{ url_for('checkout') }}">الدفع</a>
+    </nav>
+
+    <a class="navbar__cta" href="{{ url_for('products') }}">تسوق الآن</a>
+
+    <button class="navbar__toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+
+<!-- Mobile dropdown menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu__nav" dir="rtl">
+    <a href="#hero" data-scroll-to="hero">الرئيسية</a>
+    <a href="#story" data-scroll-to="story">القصة</a>
+    <a href="#products" data-scroll-to="products">المنتجات</a>
+    <a href="#brewing" data-scroll-to="brewing">التحضير</a>
+    <a href="#testimonials" data-scroll-to="testimonials">آراء العملاء</a>
+    <a href="#contact" data-scroll-to="contact">تواصل معنا</a>
+    <button class="mobile-menu__cta" data-scroll-to="products">اطلب الآن</button>
+  </nav>
+</div>
+
+<!-- ============ SIDE NAVBAR (dot nav) ============ -->
+<nav class="side-nav" id="sideNav" aria-label="تنقل بين الأقسام">
+  <span class="side-nav__line" aria-hidden="true"></span>
+
+  <button class="side-nav__item" data-active="true" data-section="hero" aria-label="الرئيسية">
+    <span class="side-nav__tooltip">الرئيسية</span>
+    <span class="side-nav__dot"></span>
+    <span class="side-nav__ring"></span>
+  </button>
+  <button class="side-nav__item" data-section="story" aria-label="القصة">
+    <span class="side-nav__tooltip">القصة</span>
+    <span class="side-nav__dot"></span>
+    <span class="side-nav__ring"></span>
+  </button>
+  <button class="side-nav__item" data-section="products" aria-label="المنتجات">
+    <span class="side-nav__tooltip">المنتجات</span>
+    <span class="side-nav__dot"></span>
+    <span class="side-nav__ring"></span>
+  </button>
+  <button class="side-nav__item" data-section="brewing" aria-label="التحضير">
+    <span class="side-nav__tooltip">التحضير</span>
+    <span class="side-nav__dot"></span>
+    <span class="side-nav__ring"></span>
+  </button>
+  <button class="side-nav__item" data-section="testimonials" aria-label="آراء العملاء">
+    <span class="side-nav__tooltip">آراء العملاء</span>
+    <span class="side-nav__dot"></span>
+    <span class="side-nav__ring"></span>
+  </button>
+  <button class="side-nav__item" data-section="contact" aria-label="تواصل معنا">
+    <span class="side-nav__tooltip">تواصل معنا</span>
+    <span class="side-nav__dot"></span>
+    <span class="side-nav__ring"></span>
+  </button>
+</nav>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <video class="hero__video" autoplay muted loop playsinline>
+      <source src="{{ url_for('static', filename='assets/hero-1.mp4') }}" type="video/mp4">
+    </video>
+    <div class="hero__overlay"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <div class="hero__inner" id="heroInner">
+      <div class="hero__logo">
+        <svg viewBox="0 0 200 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <text x="100" y="55" font-family="Aref Ruqaa, serif" font-size="60" font-weight="bold" text-anchor="middle" letter-spacing="2">رشفان</text>
+          <circle cx="100" cy="72" r="3" fill="currentColor" opacity="0.6"/>
+          <path d="M 60 72 L 85 72 M 115 72 L 140 72" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <h1 class="hero__title">تجربة قهوة حرفية فاخرة</h1>
+
+      <p class="hero__lead">من قمم جبال اليمن والحجاز، نأتيك بلحظة متأنية. أكثر من مجرد مشروب، إنها عراقة تُحسّ.</p>
+
+      <button class="hero__cta btn-ghost-primary" data-scroll-to="story">
+        <span class="fill" aria-hidden="true"></span>
+        <span class="label">اكتشف المجموعة</span>
+      </button>
+    </div>
+
+    <div class="hero__scroll-indicator">
+      <span>اكتشف</span>
+      <span class="hero__scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" id="story">
+    <div class="container">
+      <div class="story__grid">
+
+        <div class="story__text">
+          <div class="section-eyebrow" data-reveal="fade">
+            <span class="rule" aria-hidden="true"></span>
+            <span>القصة والأصل</span>
+          </div>
+
+          <h2 class="story__heading">
+            <span class="split-text" data-split-text>من رحم الجبال،</span><br>
+            <span class="split-text" data-split-text>إلى عظمة الكوب.</span>
+          </h2>
+
+          <div class="story__body" data-reveal>
+            <p>في أعالي جبال اليمن والحجاز، حيث يعانق الضباب شجر البن، تنمو حبات القهوة ببطء شديد. نحن لا نستعجل الطبيعة، بل نحترم إيقاعها.</p>
+            <p>كل حبة تُقطف يدوياً بعناية، وتُحمّص ببراعة لتستخرج منها أعمق النكهات. رشفان ليس مجرد متجر، بل هو حارس لتراث عريق يمتد لمئات السنين، يقدم لك الخلاصة في كوب.</p>
+          </div>
+        </div>
+
+        <div class="story__media">
+          <div class="story__media-inner" data-parallax data-parallax-range="10">
+            <img src="{{url_for('static' ,filename='assets/story_mountains.png')}}"  alt="جبال اليمن الضبابية">
+          </div>
+          <div class="story__media-fade" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="products" id="products">
+    <div class="container products__head">
+      <h2 data-reveal="fade">المجموعة الفاخرة</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="products__list">
+      {% for product in products %}
+      <div class="product-card-wrap">
+        <div class="product-card" data-reveal="scale" style="--delay: {{ loop.index0 * 100 }}ms;">
+          <div class="product-card__glow" aria-hidden="true"></div>
+
+          <div class="product-card__media">
+            {% if product.image_url and product.image_url.endswith('.mp4') %}
+              <video autoplay muted loop playsinline>
+                <source src="{{ url_for('static', filename=product.image_url) }}" type="video/mp4">
+              </video>
+            {% else %}
+              {% if product.image_url %}
+                <img src="{{ url_for('static', filename=product.image_url) }}" alt="{{ product.name }}">
+              {% else %}
+                <img src="{{ url_for('static', filename='assets/product_yemeni.png') }}" alt="{{ product.name }}">
+              {% endif %}
+            {% endif %}
+          </div>
+
+          <div class="product-card__body">
+            <div>
+              <div class="product-card__edition">إصدار فاخر</div>
+              <h3 class="product-card__title">{{ product.name }}</h3>
+            </div>
+
+            <p class="product-card__desc">{{ product.description }}</p>
+
+            <div class="product-card__meta">
+              <div class="product-card__meta-block">
+                <span class="product-card__meta-label">السعر</span>
+                <span class="product-card__meta-value">{{ product.price|round(2) }} <small>جنيه</small></span>
+              </div>
+              <div class="product-card__divider"></div>
+              <div class="product-card__meta-block">
+                <span class="product-card__meta-label">المخزون</span>
+                <span class="product-card__meta-value" style="font-family:var(--font-sans); font-size:1.1rem;">{{ product.stock_quantity }}</span>
+              </div>
+            </div>
+
+            <div class="product-actions">
+              <a class="btn-solid-primary" href="{{ url_for('product_detail', product_id=product.id) }}">عرض التفاصيل</a>
+              <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                <button class="btn-ghost-primary" type="submit">أضف للسلة</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ============ BREWING ============ -->
+  <section class="brewing" id="brewing">
+    <div class="container">
+      <div class="brewing__head">
+        <h2 data-reveal="fade">فن التحضير</h2>
+        <p data-reveal="fade" style="--delay:200ms">القهوة العظيمة تتطلب تحضيراً يعاملها باحترام. اكتشف الطرق المثلى لاستخلاص الروح الكامنة في حبوبنا.</p>
+      </div>
+
+      <div class="brewing__grid">
+        <div class="method-card" data-reveal style="--delay:0ms">
+          <div class="method-card__icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              <line x1="6" y1="2" x2="6" y2="4"/>
+              <line x1="10" y1="2" x2="10" y2="4"/>
+              <line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <h3 class="method-card__title">الإسبريسو</h3>
+          <p class="method-card__desc">استخلاص مكثف يبرز الإيحاءات العميقة وطبقة الكريما الذهبية.</p>
+        </div>
+
+        <div class="method-card" data-reveal style="--delay:150ms">
+          <div class="method-card__icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2v4"/>
+              <path d="M16 2v4"/>
+              <rect width="16" height="14" x="4" y="8" rx="2"/>
+              <path d="M12 12v4"/>
+              <path d="M12 16h.01"/>
+            </svg>
+          </div>
+          <h3 class="method-card__title">التقطير البارد</h3>
+          <p class="method-card__desc">تنقيع طويل لمدة 24 ساعة لنتيجة ناعمة، خالية من المرارة، وعالية الصفاء.</p>
+        </div>
+
+        <div class="method-card" data-reveal style="--delay:300ms">
+          <div class="method-card__icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 4h8l-2 6H10Z"/>
+              <path d="M10 10v4"/>
+              <path d="M6 14h12l-2 8H8Z"/>
+              <path d="M16 16h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2"/>
+            </svg>
+          </div>
+          <h3 class="method-card__title">الموكا بوت</h3>
+          <p class="method-card__desc">الطريقة الكلاسيكية العتيقة لكوب غني وممتلئ القوام يحاكي الإسبريسو.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials__head">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" data-reveal="fade">
+          <path d="M10 11l-2-2v-1h2v-2H6v3l2 2v2H6v2h4v-4zm10 0l-2-2v-1h2v-2h-4v3l2 2v2h-2v2h4v-4z"/>
+        </svg>
+        <h2 data-reveal="fade">قالوا عن رشفان</h2>
+      </div>
+
+      <div class="testimonials__grid">
+        <div class="testimonial-card" data-reveal style="--delay:0ms">
+          <p class="testimonial-card__text">"لم أذق في حياتي قهوة تحمل هذا العمق. كل رشفة تعيدك إلى الجذور، إلى الأرض التي نبتت فيها."</p>
+          <div class="testimonial-card__author">
+            <span class="rule"></span>
+            <span>خالد الراجحي</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card" data-reveal style="--delay:150ms">
+          <p class="testimonial-card__text">"الاهتمام بالتفاصيل، من حبة البن إلى التغليف الفاخر، يجعل من رشفان تجربة لا تُضاهى. حقاً، إنه فن."</p>
+          <div class="testimonial-card__author">
+            <span class="rule"></span>
+            <span>سارة المانع</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card" data-reveal style="--delay:300ms">
+          <p class="testimonial-card__text">"مزيج يجمع بين القوة والنعومة في آن واحد. رشفان أعاد تعريفي لمعنى القهوة المختصة."</p>
+          <div class="testimonial-card__author">
+            <span class="rule"></span>
+            <span>أحمد الفارس</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="newsletter" id="contact">
+    <div class="newsletter__glow" aria-hidden="true"></div>
+    <div class="container newsletter__inner">
+      <h2 data-reveal="fade">دعوة للذواقة</h2>
+      <p data-reveal="fade" style="--delay:200ms">انضم إلى قائمتنا البريدية لتكون أول من يعلم عن إصداراتنا المحدودة ومحاصيلنا النادرة قبل نفادها.</p>
+
+      <form class="newsletter-form" id="newsletterForm" data-reveal style="--delay:400ms">
+        <label for="newsletterEmail" class="sr-only">البريد الإلكتروني</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="البريد الإلكتروني" required>
+        <button type="submit">اشتراك</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg viewBox="0 0 200 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <text x="100" y="55" font-family="Aref Ruqaa, serif" font-size="60" font-weight="bold" text-anchor="middle" letter-spacing="2">رشفان</text>
+          <circle cx="100" cy="72" r="3" fill="currentColor" opacity="0.6"/>
+          <path d="M 60 72 L 85 72 M 115 72 L 140 72" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <p>نحتفي بأصالة البن، ونقدمه لك كعمل فني يُتذوق.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-links-col">
+          <h4>المتجر</h4>
+          <a href="#">المجموعة</a>
+          <a href="#">الأدوات</a>
+          <a href="#">الهدايا</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>عن رشفان</h4>
+          <a href="#">القصة</a>
+          <a href="#">الاستدامة</a>
+          <a href="#">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear"></span> رشفان. جميع الحقوق محفوظة.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+ <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<!-- <script src="js/main.js"></script> -->
+</body>
+</html>

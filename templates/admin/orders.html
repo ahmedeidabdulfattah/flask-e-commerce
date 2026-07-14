@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إدارة الطلبات - لوحة التحكم</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-shell">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <h1>رشفان</h1>
+        <p>عرض الطلبات، تحديث الحالات، ومراجعة بيانات العملاء.</p>
+      </div>
+      <nav class="admin-nav" aria-label="قائمة الإدارة">
+        <a href="{{ url_for('admin_dashboard') }}">الرئيسية</a>
+        <a href="{{ url_for('admin_products') }}">المنتجات</a>
+        <a href="{{ url_for('admin_orders') }}" class="active">الطلبات</a>
+        <a href="{{ url_for('admin_customers') }}">العملاء</a>
+        <a href="{{ url_for('admin_categories') }}">الفئات</a>
+        <a href="{{ url_for('admin_logout') }}" class="button-outline">تسجيل الخروج</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h2>قائمة الطلبات</h2>
+          <p class="admin-meta">عرض الطلبات والتحكم الكامل في حالة كل طلب من قيد العمل إلى مكتمل.</p>
+        </div>
+      </header>
+
+      <section class="admin-panel">
+        <div class="admin-panel-header">
+          <h3>كل الطلبات</h3>
+          <form method="get" action="{{ url_for('admin_orders') }}" style="display:flex; gap:0.75rem; align-items:center;">
+            <select name="status" style="border-radius:999px; padding:0.7rem 1rem; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.08);">
+              <option value="">كل الحالات</option>
+              <option value="pending" {% if current_status == 'pending' %}selected{% endif %}>قيد الانتظار</option>
+              <option value="processing" {% if current_status == 'processing' %}selected{% endif %}>قيد المعالجة</option>
+              <option value="completed" {% if current_status == 'completed' %}selected{% endif %}>مكتمل</option>
+              <option value="cancelled" {% if current_status == 'cancelled' %}selected{% endif %}>ملغي</option>
+            </select>
+            <button type="submit" class="button-secondary">تصفية</button>
+          </form>
+        </div>
+        <div class="admin-panel-content table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>العميل</th>
+                <th>القيمة</th>
+                <th>الحالة</th>
+                <th>التاريخ</th>
+                <th>تفاصيل</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders %}
+              <tr>
+                <td>{{ order.order_number }}</td>
+                <td>{{ order.customer.name }}</td>
+                <td>{{ order.total_amount }} ج.م</td>
+                <td><span class="badge {% if order.status == 'completed' %}success{% elif order.status == 'processing' %}warning{% else %}danger{% endif %}">{{ order.status }}</span></td>
+                <td>{{ order.created_at|format_date }}</td>
+                <td><a href="{{ url_for('admin_order_detail', order_id=order.id) }}" class="button-outline">عرض</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

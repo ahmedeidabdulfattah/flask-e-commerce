@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة التحكم - رشفان</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-shell">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <h1>رشفان</h1>
+        <p>لوحة تحكم احترافية لإدارة المتجر، الإحصائيات، وتقارير المبيعات.</p>
+      </div>
+      <nav class="admin-nav" aria-label="قائمة الإدارة">
+        <a href="{{ url_for('admin_dashboard') }}" class="active">الرئيسية</a>
+        <a href="{{ url_for('admin_products') }}">المنتجات</a>
+        <a href="{{ url_for('admin_orders') }}">الطلبات</a>
+        <a href="{{ url_for('admin_customers') }}">العملاء</a>
+        <a href="{{ url_for('admin_categories') }}">الفئات</a>
+        <a href="{{ url_for('admin_logout') }}" class="button-outline">تسجيل الخروج</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h2>مرحبا بك في لوحة التحكم</h2>
+          <p class="admin-meta">إدارة كاملة لكل عناصر المتجر مع حماية وربط مباشرة بقاعدة البيانات.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="{{ url_for('admin_products') }}" class="button-primary">إدارة المنتجات</a>
+          <a href="{{ url_for('admin_orders') }}" class="button-secondary">عرض الطلبات</a>
+        </div>
+      </header>
+
+      <section class="admin-card-grid">
+        <article class="admin-card">
+          <h3>عدد المنتجات</h3>
+          <p class="stat-value">{{ total_products }}</p>
+          <p class="stat-delta">تفاصيل كاملة مع إضافة وتعديل وحذف.</p>
+        </article>
+        <article class="admin-card">
+          <h3>عدد الطلبات</h3>
+          <p class="stat-value">{{ total_orders }}</p>
+          <p class="stat-delta">متابعة حالة الطلبات ومعالجة الدفع والتسليم.</p>
+        </article>
+        <article class="admin-card">
+          <h3>عدد العملاء</h3>
+          <p class="stat-value">{{ total_customers }}</p>
+          <p class="stat-delta">عرض العملاء وسجل الطلبات والتواصل.</p>
+        </article>
+      </section>
+
+      <section class="admin-section">
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h3>إجمالي الإيرادات</h3>
+            <span class="badge success">قائمة مباشرة</span>
+          </div>
+          <div class="admin-panel-content">
+            <p class="stat-value">{{ '{:,.2f}'.format(total_revenue) }} ج.م</p>
+            <p class="admin-meta">المبلغ الاحترافي المحسوب من الطلبات المكتملة.</p>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h3>الطلبات الأخيرة</h3>
+            <span class="badge warning">محدثة</span>
+          </div>
+          <div class="admin-panel-content table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>المبلغ</th>
+                  <th>الحالة</th>
+                  <th>التاريخ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                  <td><a href="{{ url_for('admin_order_detail', order_id=order.id) }}">{{ order.order_number }}</a></td>
+                  <td>{{ order.customer.name }}</td>
+                  <td>{{ order.total_amount }} ج.م</td>
+                  <td><span class="badge {% if order.status == 'completed' %}success{% elif order.status == 'processing' %}warning{% else %}danger{% endif %}">{{ order.status }}</span></td>
+                  <td>{{ order.created_at|format_date }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h3>المنتجات منخفضة المخزون</h3>
+            <a href="{{ url_for('admin_products') }}" class="button-outline">عرض الكل</a>
+          </div>
+          <div class="admin-panel-content">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>المنتج</th>
+                    <th>الكمية</th>
+                    <th>الفئة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for product in low_stock_products %}
+                  <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.stock_quantity }}</td>
+                    <td>{{ product.category_ref.name if product.category_ref else 'غير محددة' }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

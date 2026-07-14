@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="container">
+    <div class="page-hero">
+      <div class="section-eyebrow">
+        <span class="rule" aria-hidden="true"></span>
+        <span>المجموعة الفاخرة</span>
+      </div>
+      <h1>اكتشف منتجات رشفان</h1>
+      <p>اختيار من البن اليمني والحجازي مع تفاصيل فاخرة ومذاق متوازن يليق بكل لحظة.</p>
+    </div>
+
+    <div class="products-grid">
+      {% for product in products %}
+      <article class="product-card product-card--compact">
+        <div class="product-card__glow" aria-hidden="true"></div>
+        <div class="product-card__media">
+          {% if product.image_url and product.image_url.endswith('.mp4') %}
+            <video autoplay muted loop playsinline>
+              <source src="{{ url_for('static', filename=product.image_url) }}" type="video/mp4">
+            </video>
+          {% else %}
+            {% if product.image_url %}
+              <img src="{{ url_for('static', filename=product.image_url) }}" alt="{{ product.name }}">
+            {% else %}
+              <img src="{{ url_for('static', filename='assets/product_yemeni.png') }}" alt="{{ product.name }}">
+            {% endif %}
+          {% endif %}
+        </div>
+        <div class="product-card__body">
+          <div>
+            <div class="product-card__edition">إصدار فاخر</div>
+            <h3 class="product-card__title">{{ product.name }}</h3>
+          </div>
+          <p class="product-card__desc">{{ product.description }}</p>
+          <div class="product-card__meta">
+            <div class="product-card__meta-block">
+              <span class="product-card__meta-label">السعر</span>
+              <span class="product-card__meta-value">{{ product.price|round(2) }} <small>جنيه</small></span>
+            </div>
+            <div class="product-card__divider"></div>
+            <div class="product-card__meta-block">
+              <span class="product-card__meta-label">المخزون</span>
+              <span class="product-card__meta-value">{{ product.stock_quantity }}</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <a class="btn-solid-primary" href="{{ url_for('product_detail', product_id=product.id) }}">عرض التفاصيل</a>
+            <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+              <button class="btn-ghost-primary" type="submit">أضف للسلة</button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

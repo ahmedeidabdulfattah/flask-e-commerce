@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تفاصيل الطلب - لوحة التحكم</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-shell">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <h1>رشفان</h1>
+        <p>عرض كامل لتفاصيل الطلب وتحديث الحالة.</p>
+      </div>
+      <nav class="admin-nav" aria-label="قائمة الإدارة">
+        <a href="{{ url_for('admin_dashboard') }}">الرئيسية</a>
+        <a href="{{ url_for('admin_products') }}">المنتجات</a>
+        <a href="{{ url_for('admin_orders') }}">الطلبات</a>
+        <a href="{{ url_for('admin_customers') }}">العملاء</a>
+        <a href="{{ url_for('admin_categories') }}">الفئات</a>
+        <a href="{{ url_for('admin_logout') }}" class="button-outline">تسجيل الخروج</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h2>تفاصيل الطلب</h2>
+          <p class="admin-meta">مراجعة طلب العميل وتحديث الحالة أو الملاحظات بسرعة.</p>
+        </div>
+      </header>
+
+      <section class="admin-panel">
+        <div class="admin-panel-header">
+          <h3>الطلب رقم {{ order.order_number }}</h3>
+          <form method="post" action="{{ url_for('admin_update_order_status', order_id=order.id) }}" style="display:flex; gap:0.75rem; align-items:center;">
+            <select name="status" style="border-radius:999px; padding:0.7rem 1rem; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.08);">
+              <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>قيد الانتظار</option>
+              <option value="processing" {% if order.status == 'processing' %}selected{% endif %}>قيد المعالجة</option>
+              <option value="completed" {% if order.status == 'completed' %}selected{% endif %}>مكتمل</option>
+              <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>ملغي</option>
+            </select>
+            <button type="submit" class="button-primary">تحديث الحالة</button>
+          </form>
+        </div>
+        <div class="admin-panel-content">
+          <div style="display:grid; gap:1rem;">
+            <div class="admin-card">
+              <h3>معلومات العميل</h3>
+              <p>الاسم: {{ order.customer.name }}</p>
+              <p>البريد: {{ order.customer.email or 'غير متوفر' }}</p>
+              <p>الهاتف: {{ order.customer.phone or 'غير متوفر' }}</p>
+              <p>العنوان: {{ order.shipping_address }}</p>
+            </div>
+            <div class="admin-card">
+              <h3>معلومات الطلب</h3>
+              <p>المبلغ: {{ order.total_amount }} ج.م</p>
+              <p>طريقة الدفع: {{ order.payment_method or 'غير محددة' }}</p>
+              <p>الحالة الحالية: {{ order.status }}</p>
+              <p>التاريخ: {{ order.created_at|format_date }}</p>
+            </div>
+          </div>
+
+          <div class="admin-panel-header" style="margin-top:1.5rem;">
+            <h3>عناصر الطلب</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>الكمية</th>
+                  <th>سعر الوحدة</th>
+                  <th>الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in order.order_items %}
+                <tr>
+                  <td>{{ item.product.name }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>{{ item.unit_price }} ج.م</td>
+                  <td>{{ item.total_price }} ج.م</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

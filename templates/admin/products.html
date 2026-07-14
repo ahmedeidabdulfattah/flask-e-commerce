@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إدارة المنتجات - لوحة التحكم</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-shell">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <h1>رشفان</h1>
+        <p>إدارة المنتجات، الفئات، الصور، والأسعار مباشرة من قاعدة البيانات.</p>
+      </div>
+      <nav class="admin-nav" aria-label="قائمة الإدارة">
+        <a href="{{ url_for('admin_dashboard') }}">الرئيسية</a>
+        <a href="{{ url_for('admin_products') }}" class="active">المنتجات</a>
+        <a href="{{ url_for('admin_orders') }}">الطلبات</a>
+        <a href="{{ url_for('admin_customers') }}">العملاء</a>
+        <a href="{{ url_for('admin_categories') }}">الفئات</a>
+        <a href="{{ url_for('admin_logout') }}" class="button-outline">تسجيل الخروج</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h2>قائمة المنتجات</h2>
+          <p class="admin-meta">إضافة وتعديل وحذف المنتجات، وإدارة المخزون، وأسعار البيع.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="{{ url_for('admin_create_product') }}" class="button-primary">إضافة منتج جديد</a>
+        </div>
+      </header>
+
+      <section class="admin-panel">
+        <div class="admin-panel-header">
+          <h3>المنتجات المسجلة</h3>
+          <form method="get" action="{{ url_for('admin_products') }}" style="display: flex; gap: 0.75rem; align-items: center;">
+            <select name="category" style="border-radius:999px; padding:0.7rem 1rem; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.08);">
+              <option value="">كل الفئات</option>
+              {% for category in categories %}
+              <option value="{{ category.id }}" {% if current_category|int == category.id %}selected{% endif %}>{{ category.name }}</option>
+              {% endfor %}
+            </select>
+            <input name="search" placeholder="بحث عن منتج" value="{{ search_query }}" style="border-radius:999px; padding:0.7rem 1rem; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.08);" />
+            <button type="submit" class="button-secondary">بحث</button>
+          </form>
+        </div>
+        <div class="admin-panel-content table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>اسم المنتج</th>
+                <th>السعر</th>
+                <th>المخزون</th>
+                <th>الفئة</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+              <tr>
+                <td style="width: 80px;"><img src="{{ url_for('static', filename=product.image_url) if product.image_url else url_for('static', filename='assets/logo-rushfan.svg') }}" alt="{{ product.name }}" style="width: 64px; border-radius: 12px;" /></td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price }} ج.م</td>
+                <td>{{ product.stock_quantity }}</td>
+                <td>{{ product.category_ref.name if product.category_ref else 'غير محددة' }}</td>
+                <td><span class="badge {% if product.is_active %}success{% else %}danger{% endif %}">{{ 'مفعل' if product.is_active else 'معطل' }}</span></td>
+                <td style="display:flex; gap:0.5rem; flex-wrap: wrap; justify-content:flex-end;">
+                  <a href="{{ url_for('admin_edit_product', product_id=product.id) }}" class="button-secondary">تعديل</a>
+                  <form method="post" action="{{ url_for('admin_delete_product', product_id=product.id) }}" style="display:inline;">
+                    <button type="submit" class="button-danger">حذف</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

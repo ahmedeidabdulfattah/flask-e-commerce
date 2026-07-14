@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نموذج المنتج - لوحة التحكم</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-shell">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <h1>رشفان</h1>
+        <p>أضف أو عدل المنتجات بسهولة مع رابط مباشر إلى قاعدة البيانات.</p>
+      </div>
+      <nav class="admin-nav" aria-label="قائمة الإدارة">
+        <a href="{{ url_for('admin_dashboard') }}">الرئيسية</a>
+        <a href="{{ url_for('admin_products') }}">المنتجات</a>
+        <a href="{{ url_for('admin_orders') }}">الطلبات</a>
+        <a href="{{ url_for('admin_customers') }}">العملاء</a>
+        <a href="{{ url_for('admin_categories') }}">الفئات</a>
+        <a href="{{ url_for('admin_logout') }}" class="button-outline">تسجيل الخروج</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h2>{{ product and 'تعديل المنتج' or 'إضافة منتج جديد' }}</h2>
+          <p class="admin-meta">نموذج لإضافة أو تحديث منتج مرتبط بقاعدة البيانات مباشرة.</p>
+        </div>
+      </header>
+
+      <section class="admin-panel">
+        <div class="admin-panel-content">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="messages">
+                {% for category, message in messages %}
+                  <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+          <form method="post" enctype="multipart/form-data" style="display:grid; gap:1.25rem;">
+            <label>
+              اسم المنتج
+              <input type="text" name="name" value="{{ product.name if product else '' }}" required style="width:100%; padding:0.9rem 1rem; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#fff;" />
+            </label>
+            <label>
+              الوصف
+              <textarea name="description" rows="5" style="width:100%; padding:0.9rem 1rem; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#fff;">{{ product.description if product else '' }}</textarea>
+            </label>
+            <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+              <label>
+                السعر
+                <input type="number" name="price" step="0.01" value="{{ product.price if product else '' }}" required style="width:100%; padding:0.9rem 1rem; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#fff;" />
+              </label>
+              <label>
+                الكمية في المخزون
+                <input type="number" name="stock_quantity" value="{{ product.stock_quantity if product else '' }}" required style="width:100%; padding:0.9rem 1rem; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#fff;" />
+              </label>
+              <label>
+                الفئة
+                <select name="category_id" required style="width:100%; padding:0.9rem 1rem; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#fff;">
+                  <option value="">اختر فئة</option>
+                  {% for category in categories %}
+                  <option value="{{ category.id }}" {% if product and product.category_id == category.id %}selected{% endif %}>{{ category.name }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+            </div>
+            <label>
+              صورة المنتج (اختياري)
+              <input type="file" name="image" accept="image/*" style="width:100%; padding:0.9rem 1rem; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#fff;" />
+            </label>
+            <label style="display:flex; align-items:center; gap:0.75rem;">
+              <input type="checkbox" name="is_active" value="1" {% if product and product.is_active %}checked{% endif %} />
+              تفعيل العرض على المتجر
+            </label>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:flex-end;">
+              <a href="{{ url_for('admin_products') }}" class="button-outline">العودة إلى المنتجات</a>
+              <button type="submit" class="button-primary">حفظ المنتج</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

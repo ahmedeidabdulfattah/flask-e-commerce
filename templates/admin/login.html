@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تسجيل الدخول للإدارة</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <style>
+      body.admin-shell { background: #08040f; }
+      .card {
+        background: rgba(18, 10, 22, 0.98);
+        padding: 2rem;
+        border-radius: 24px;
+        box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+        width: min(90%, 420px);
+      }
+      body { font-family: var(--font-sans), Arial, sans-serif; color: #f7f1e5; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+      h1 { margin-top: 0; text-align: center; color: var(--admin-primary); }
+      form { display: flex; flex-direction: column; gap: 1rem; }
+      label { font-weight: 700; display:block; }
+      input { width:100%; padding:0.95rem 1rem; border:1px solid rgba(255,255,255,0.12); border-radius:16px; background:rgba(255,255,255,0.05); color:#fff; }
+      button { background: linear-gradient(135deg, #f3d56c, #ffd46c); color:#120b0f; border:none; padding:1rem; border-radius:999px; cursor:pointer; font-weight:700; }
+      .messages { display:grid; gap:0.75rem; margin-bottom:1rem; }
+      .message { padding:0.95rem 1rem; border-radius:14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); }
+      .message.error { color:#ffb3b3; }
+      .message.success { color:#b8f3ff; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>تسجيل الدخول للإدارة</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages">
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('admin_login') }}">
+            <label for="username">اسم المستخدم</label>
+            <input id="username" name="username" required>
+
+            <label for="password">كلمة المرور</label>
+            <input id="password" name="password" type="password" required>
+
+            <button type="submit">دخول</button>
+        </form>
+    </div>
+</body>
+</html>
